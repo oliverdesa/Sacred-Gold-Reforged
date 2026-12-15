@@ -14,6 +14,11 @@ footage. Original screen recordings, game dumps, saves, Anvil bundles and
 official hack patches are excluded from this repository. Curated preview media
 is separate from the patch engine.
 
+## Battle engine contributions
+
+See [battle source and build instructions](source/battle/README.md) to investigate
+the first-turn move freeze, build a local diagnostic ROM and submit a pull request.
+
 ## Development
 
 Requires Python 3.11+ and Node 22+. Native installer checks additionally use

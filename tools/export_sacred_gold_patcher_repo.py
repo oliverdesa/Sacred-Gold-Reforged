@@ -8,6 +8,21 @@ from package_sacred_gold_web import SITE_DOCS, SITE_MEDIA
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
+    'source/battle/README.md',
+    'source/battle/build.py',
+    'source/battle/heartgold_ai_heap.S',
+    'source/battle/heartgold_battle_adapter.c',
+    'source/battle/heartgold_battle_rng.c',
+    'source/battle/heartgold_heap_debug_guard.S',
+    'source/battle/heartgold_main.S',
+    'source/battle/heartgold_particle_allocate.c',
+    'source/battle/heartgold_particle_read.c',
+    'source/battle/heartgold_partner_net_heap.S',
+    'source/battle/heartgold_services.c',
+    'source/battle/heartgold_sound.c',
+    'source/battle/heartgold_sound_capacity_guard.S',
+    'source/battle/heartgold_touch_display.S',
+    'source/battle/test_particles.c',
     'patcher/sacred_gold_patcher.py', 'patcher/README.md', 'patcher/KNOWN_ISSUES.md',
     'tools/package_sacred_gold_patcher.py', 'tools/package_sacred_gold_web.py',
     'tools/generate_patcher_fixtures.py', 'tools/export_sacred_gold_patcher_repo.py',

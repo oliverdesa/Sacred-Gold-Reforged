@@ -54,6 +54,11 @@ with one extra phase marker. It needs a debugger or memory viewer to observe.
 It does not fix the freeze. Reproduce on the release first, as instrumentation
 can change timing.
 
+## Edit, rebuild and test on your device
+
+Use the web patcher once. Keep its output unchanged as `$ROM` for every
+experiment. Continue in the same terminal from the steps above.
+
 For a source experiment, run the baseline check on the same modules before
 editing. Omit all --only flags for a full check of the twelve included modules.
 
@@ -69,6 +74,19 @@ starts from the release. Repeat --only for every change you want together.
 The builder checks fixed export positions, size and unresolved text relocations.
 Preserve the calling convention and slot limits in [build.py](build.py).
 Never expand a slot into adjacent code or state.
+
+1. Check that the intended module prints `changed`. Record the output SHA-256.
+2. Copy `output/particles.nds` from the repository to your device under a
+   separate filename. Use a copy of your backed-up in-game save in the
+   emulator's save folder or import it through the frontend.
+3. Cold boot the experimental ROM with automatic state loading disabled.
+   Repeat the same battle and move on the same core. Compare with the
+   unmodified release before trying the save-state workaround.
+4. Edit again and rerun the build command with a fresh output name such as
+   `../../output/particles-02.nds`. Always use the original `$ROM` as input.
+5. [Submit your source changes and test results](#send-a-pull-request).
+
+## Run the particle tests
 
 Run the host particle regression without a ROM from this directory. It checks
 normal reads, heap fallback and failure of both allocations using mocks.
